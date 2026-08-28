@@ -96,7 +96,7 @@ if submitted:
         "MaxHR": max_hr,
         "ExerciseAngina": exercise_angina,
         "Oldpeak": oldpeak,
-        "STSlope": st_slope
+        "ST_Slope": st_slope
     }])
 
     prediction = model.predict(user_input)[0]
