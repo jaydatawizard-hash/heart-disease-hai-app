@@ -4,14 +4,15 @@ import pandas as pd
 import joblib
 from pathlib import Path
 
+APP_DIR = Path(__file__).parent
+MODEL_PATH = APP_DIR / "heart_disease_mitigated_model.pkl"
+
 st.set_page_config(
     page_title="Heart Disease Prediction",
     page_icon="❤️",
     layout="centered"
 )
 
-APP_DIR = Path("/content/drive/MyDrive/Colab Notebooks/HeartDisease_Streamlit_App")
-MODEL_PATH = APP_DIR / "heart_disease_mitigated_model.pkl"
 
 @st.cache_resource
 def load_model():
@@ -95,7 +96,7 @@ if submitted:
         "MaxHR": max_hr,
         "ExerciseAngina": exercise_angina,
         "Oldpeak": oldpeak,
-        "ST_Slope": st_slope
+        "STSlope": st_slope
     }])
 
     prediction = model.predict(user_input)[0]
